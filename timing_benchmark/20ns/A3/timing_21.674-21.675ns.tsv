@@ -1,0 +1,19 @@
+architecture	period_ns	corner	check	arrival_or_pulse_width_ns	required_ns	slack_ns	from	to
+A3	21.674	Slow 1200mV 85C Model	setup	23.853	23.762	-0.091	divider_select:dut|reciprocal_lut_divider:a3.core|q[10]	divider_select:dut|reciprocal_lut_divider:a3.core|remainder[42]
+A3	21.674	Slow 1200mV 85C Model	hold	2.976	2.647	0.329	rx_fifo:buffer|wr[2]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A3	21.674	Slow 1200mV 85C Model	pulse_width	10.536	0.294	10.242	CLOCK_50	divider_select:dut|reciprocal_lut_divider:a3.core|d[0]~_Duplicate_2
+A3	21.675	Slow 1200mV 85C Model	setup	23.853	23.763	-0.090	divider_select:dut|reciprocal_lut_divider:a3.core|q[10]	divider_select:dut|reciprocal_lut_divider:a3.core|remainder[42]
+A3	21.675	Slow 1200mV 85C Model	hold	2.976	2.647	0.329	rx_fifo:buffer|wr[2]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A3	21.675	Slow 1200mV 85C Model	pulse_width	10.537	0.294	10.243	CLOCK_50	divider_select:dut|reciprocal_lut_divider:a3.core|d[0]~_Duplicate_2
+A3	21.674	Slow 1200mV 0C Model	setup	21.320	23.570	2.250	divider_select:dut|reciprocal_lut_divider:a3.core|q[55]	divider_select:dut|reciprocal_lut_divider:a3.core|remainder[45]
+A3	21.674	Slow 1200mV 0C Model	hold	2.711	2.413	0.298	divider_select:dut|reciprocal_lut_divider:a3.core|state.0110	divider_select:dut|reciprocal_lut_divider:a3.core|state.0110
+A3	21.674	Slow 1200mV 0C Model	pulse_width	10.536	0.271	10.265	CLOCK_50	divider_select:dut|reciprocal_lut_divider:a3.core|d[18]~_Duplicate_1
+A3	21.675	Slow 1200mV 0C Model	setup	21.320	23.571	2.251	divider_select:dut|reciprocal_lut_divider:a3.core|q[55]	divider_select:dut|reciprocal_lut_divider:a3.core|remainder[45]
+A3	21.675	Slow 1200mV 0C Model	hold	2.711	2.413	0.298	divider_select:dut|reciprocal_lut_divider:a3.core|state.0110	divider_select:dut|reciprocal_lut_divider:a3.core|state.0110
+A3	21.675	Slow 1200mV 0C Model	pulse_width	10.537	0.271	10.266	CLOCK_50	divider_select:dut|reciprocal_lut_divider:a3.core|d[18]~_Duplicate_1
+A3	21.674	Fast 1200mV 0C Model	setup	13.509	22.782	9.273	divider_select:dut|reciprocal_lut_divider:a3.core|q[10]	divider_select:dut|reciprocal_lut_divider:a3.core|remainder[42]
+A3	21.674	Fast 1200mV 0C Model	hold	1.601	1.436	0.165	rx_fifo:buffer|wr[2]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A3	21.674	Fast 1200mV 0C Model	pulse_width	10.273	0.230	10.043	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A3	21.675	Fast 1200mV 0C Model	setup	13.509	22.783	9.274	divider_select:dut|reciprocal_lut_divider:a3.core|q[10]	divider_select:dut|reciprocal_lut_divider:a3.core|remainder[42]
+A3	21.675	Fast 1200mV 0C Model	hold	1.601	1.436	0.165	rx_fifo:buffer|wr[2]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A3	21.675	Fast 1200mV 0C Model	pulse_width	10.274	0.230	10.044	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0

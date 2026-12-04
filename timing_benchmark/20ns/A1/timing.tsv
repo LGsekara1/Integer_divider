@@ -1,0 +1,10 @@
+architecture	period_ns	corner	check	arrival_or_pulse_width_ns	required_ns	slack_ns	from	to
+A1	20	Slow 1200mV 85C Model	setup	17.120	22.099	4.979	divider_select:dut|radix4_divider:a1.core|d[8]	divider_select:dut|radix4_divider:a1.core|remainder[61]
+A1	20	Slow 1200mV 85C Model	hold	2.934	2.631	0.303	uart_rx:rx|data[5]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A1	20	Slow 1200mV 85C Model	pulse_width	9.719	0.230	9.489	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A1	20	Slow 1200mV 0C Model	setup	15.132	21.892	6.760	divider_select:dut|radix4_divider:a1.core|d[8]	divider_select:dut|radix4_divider:a1.core|remainder[48]
+A1	20	Slow 1200mV 0C Model	hold	2.668	2.370	0.298	uart_rx:rx|data[5]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A1	20	Slow 1200mV 0C Model	pulse_width	9.720	0.230	9.490	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A1	20	Fast 1200mV 0C Model	setup	9.682	21.117	11.435	divider_select:dut|radix4_divider:a1.core|d[8]	divider_select:dut|radix4_divider:a1.core|remainder[61]
+A1	20	Fast 1200mV 0C Model	hold	1.566	1.423	0.143	uart_rx:rx|data[5]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A1	20	Fast 1200mV 0C Model	pulse_width	9.440	0.230	9.210	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0

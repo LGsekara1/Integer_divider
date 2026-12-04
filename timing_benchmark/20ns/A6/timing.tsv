@@ -1,0 +1,10 @@
+architecture	period_ns	corner	check	arrival_or_pulse_width_ns	required_ns	slack_ns	from	to
+A6	20	Slow 1200mV 85C Model	setup	14.520	22.110	7.590	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~portb_address_reg0	divider_controller:ctrl|ascii_to_int64:parser|history~213
+A6	20	Slow 1200mV 85C Model	hold	2.985	2.646	0.339	rx_fifo:buffer|wr[5]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A6	20	Slow 1200mV 85C Model	pulse_width	9.719	0.230	9.489	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A6	20	Slow 1200mV 0C Model	setup	13.091	21.901	8.810	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~portb_address_reg0	divider_controller:ctrl|ascii_to_int64:parser|history~213
+A6	20	Slow 1200mV 0C Model	hold	2.391	2.080	0.311	divider_controller:ctrl|after_msg[0]	divider_controller:ctrl|after_msg[0]
+A6	20	Slow 1200mV 0C Model	pulse_width	9.717	0.230	9.487	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A6	20	Fast 1200mV 0C Model	setup	8.190	21.112	12.922	divider_controller:ctrl|ascii_to_int64:parser|mag[20]	divider_controller:ctrl|ascii_to_int64:parser|history~218
+A6	20	Fast 1200mV 0C Model	hold	1.602	1.431	0.171	rx_fifo:buffer|wr[5]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A6	20	Fast 1200mV 0C Model	pulse_width	9.436	0.230	9.206	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0

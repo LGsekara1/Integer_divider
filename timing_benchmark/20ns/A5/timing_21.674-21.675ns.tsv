@@ -1,0 +1,19 @@
+architecture	period_ns	corner	check	arrival_or_pulse_width_ns	required_ns	slack_ns	from	to
+A5	21.674	Slow 1200mV 85C Model	setup	15.911	23.786	7.875	divider_select:dut|non_restoring_divider:a5.core|rem[65]	divider_select:dut|non_restoring_divider:a5.core|remainder[62]
+A5	21.674	Slow 1200mV 85C Model	hold	2.940	2.632	0.308	uart_rx:rx|data[4]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A5	21.674	Slow 1200mV 85C Model	pulse_width	10.556	0.230	10.326	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A5	21.675	Slow 1200mV 85C Model	setup	15.911	23.787	7.876	divider_select:dut|non_restoring_divider:a5.core|rem[65]	divider_select:dut|non_restoring_divider:a5.core|remainder[62]
+A5	21.675	Slow 1200mV 85C Model	hold	2.940	2.632	0.308	uart_rx:rx|data[4]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A5	21.675	Slow 1200mV 85C Model	pulse_width	10.557	0.230	10.327	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A5	21.674	Slow 1200mV 0C Model	setup	14.018	23.578	9.560	divider_select:dut|non_restoring_divider:a5.core|rem[65]	divider_select:dut|non_restoring_divider:a5.core|remainder[62]
+A5	21.674	Slow 1200mV 0C Model	hold	2.670	2.371	0.299	uart_rx:rx|data[4]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A5	21.674	Slow 1200mV 0C Model	pulse_width	10.557	0.230	10.327	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A5	21.675	Slow 1200mV 0C Model	setup	14.018	23.579	9.561	divider_select:dut|non_restoring_divider:a5.core|rem[65]	divider_select:dut|non_restoring_divider:a5.core|remainder[62]
+A5	21.675	Slow 1200mV 0C Model	hold	2.670	2.371	0.299	uart_rx:rx|data[4]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A5	21.675	Slow 1200mV 0C Model	pulse_width	10.558	0.230	10.328	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A5	21.674	Fast 1200mV 0C Model	setup	9.213	22.798	13.585	divider_select:dut|non_restoring_divider:a5.core|rem[65]	divider_select:dut|non_restoring_divider:a5.core|remainder[62]
+A5	21.674	Fast 1200mV 0C Model	hold	1.571	1.424	0.147	uart_rx:rx|data[4]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A5	21.674	Fast 1200mV 0C Model	pulse_width	10.277	0.230	10.047	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A5	21.675	Fast 1200mV 0C Model	setup	9.213	22.799	13.586	divider_select:dut|non_restoring_divider:a5.core|rem[65]	divider_select:dut|non_restoring_divider:a5.core|remainder[62]
+A5	21.675	Fast 1200mV 0C Model	hold	1.571	1.424	0.147	uart_rx:rx|data[4]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A5	21.675	Fast 1200mV 0C Model	pulse_width	10.278	0.230	10.048	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0

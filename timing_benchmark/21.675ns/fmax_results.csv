@@ -1,0 +1,7 @@
+architecture,clock_period_ns,target_frequency_mhz,worst_fmax_mhz,worst_restricted_fmax_mhz,slow_85c_fmax_mhz,slow_0c_fmax_mhz,worst_setup_slack_ns,setup_tns_ns,worst_hold_slack_ns,worst_pulse_width_slack_ns,timing
+A1,21.675,46.136101,63.48,63.48,63.48,72.16,5.922,0.000,0.148,10.047,PASS
+A2,21.675,46.136101,47.12,47.12,47.12,52.96,0.451,0.000,0.139,10.044,PASS
+A3,21.675,46.136101,45.62,45.62,45.62,51.04,-0.245,-1.529,0.149,10.045,FAIL
+A4,21.675,46.136101,68.39,68.39,68.39,75.98,7.054,0.000,0.145,10.047,PASS
+A5,21.675,46.136101,70.06,70.06,70.06,79.71,7.401,0.000,0.146,10.047,PASS
+A6,21.675,46.136101,77.05,77.05,77.05,85.18,8.696,0.000,0.147,10.047,PASS

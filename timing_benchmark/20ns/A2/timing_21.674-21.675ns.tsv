@@ -1,0 +1,19 @@
+architecture	period_ns	corner	check	arrival_or_pulse_width_ns	required_ns	slack_ns	from	to
+A2	21.674	Slow 1200mV 85C Model	setup	23.255	23.765	0.510	divider_select:dut|newton_raphson_divider:a2.core|q[46]	divider_select:dut|newton_raphson_divider:a2.core|remainder[14]
+A2	21.674	Slow 1200mV 85C Model	hold	2.968	2.651	0.317	uart_rx:rx|data[6]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A2	21.674	Slow 1200mV 85C Model	pulse_width	10.536	0.294	10.242	CLOCK_50	divider_select:dut|newton_raphson_divider:a2.core|x[0]~_Duplicate_5
+A2	21.675	Slow 1200mV 85C Model	setup	23.255	23.766	0.511	divider_select:dut|newton_raphson_divider:a2.core|q[46]	divider_select:dut|newton_raphson_divider:a2.core|remainder[14]
+A2	21.675	Slow 1200mV 85C Model	hold	2.968	2.651	0.317	uart_rx:rx|data[6]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A2	21.675	Slow 1200mV 85C Model	pulse_width	10.537	0.294	10.243	CLOCK_50	divider_select:dut|newton_raphson_divider:a2.core|x[0]~_Duplicate_5
+A2	21.674	Slow 1200mV 0C Model	setup	20.719	23.557	2.838	divider_select:dut|newton_raphson_divider:a2.core|q[42]	divider_select:dut|newton_raphson_divider:a2.core|remainder[14]
+A2	21.674	Slow 1200mV 0C Model	hold	2.710	2.412	0.298	divider_select:dut|newton_raphson_divider:a2.core|state.0110	divider_select:dut|newton_raphson_divider:a2.core|state.0110
+A2	21.674	Slow 1200mV 0C Model	pulse_width	10.536	0.271	10.265	CLOCK_50	divider_select:dut|newton_raphson_divider:a2.core|d[0]~_Duplicate_2
+A2	21.675	Slow 1200mV 0C Model	setup	20.719	23.558	2.839	divider_select:dut|newton_raphson_divider:a2.core|q[42]	divider_select:dut|newton_raphson_divider:a2.core|remainder[14]
+A2	21.675	Slow 1200mV 0C Model	hold	2.710	2.412	0.298	divider_select:dut|newton_raphson_divider:a2.core|state.0110	divider_select:dut|newton_raphson_divider:a2.core|state.0110
+A2	21.675	Slow 1200mV 0C Model	pulse_width	10.537	0.271	10.266	CLOCK_50	divider_select:dut|newton_raphson_divider:a2.core|d[0]~_Duplicate_2
+A2	21.674	Fast 1200mV 0C Model	setup	13.121	22.784	9.663	divider_select:dut|newton_raphson_divider:a2.core|q[34]	divider_select:dut|newton_raphson_divider:a2.core|remainder[14]
+A2	21.674	Fast 1200mV 0C Model	hold	1.588	1.438	0.150	uart_rx:rx|data[6]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A2	21.674	Fast 1200mV 0C Model	pulse_width	10.274	0.230	10.044	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0
+A2	21.675	Fast 1200mV 0C Model	setup	13.121	22.785	9.664	divider_select:dut|newton_raphson_divider:a2.core|q[34]	divider_select:dut|newton_raphson_divider:a2.core|remainder[14]
+A2	21.675	Fast 1200mV 0C Model	hold	1.588	1.438	0.150	uart_rx:rx|data[6]	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_datain_reg0
+A2	21.675	Fast 1200mV 0C Model	pulse_width	10.275	0.230	10.045	CLOCK_50	rx_fifo:buffer|altsyncram:mem_rtl_0|altsyncram_fpd1:auto_generated|ram_block1a0~porta_address_reg0

@@ -1,0 +1,71 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2022  Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License 
+# Subscription Agreement, the Intel Quartus Prime License Agreement,
+# the Intel FPGA IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Intel and sold by Intel or its authorized distributors.  Please
+# refer to the applicable agreement for further details, at
+# https://fpgasoftware.intel.com/eula.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 22.1std.0 Build 915 10/25/2022 SC Lite Edition
+# Date created = 17:15:12  December 04, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		A2_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Intel recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus Prime software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+set_global_assignment -name TOP_LEVEL_ENTITY uart_divider_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 22.1STD.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "17:15:12  DECEMBER 04, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "22.1std.0 Lite Edition"
+set_parameter -name ARCH 2
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/ascii_to_int64.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/divider_controller.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/divider_select.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/int64_to_ascii.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/message_rom.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/newton_raphson_divider.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/non_restoring_divider.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/radix4_divider.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/reciprocal_lut_divider.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/restoring_divider.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/rx_fifo.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/serial_divider.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/uart_divider_top.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/uart_rx.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/rtl/uart_tx.sv"
+set_global_assignment -name SDC_FILE "C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Signer_integer_divider/divider_uart/timing_benchmark/30ns/clock.sdc"
+set_location_assignment PIN_R8 -to CLOCK_50
+set_location_assignment PIN_J15 -to KEY0
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY0
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_RX
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_TX
+set_location_assignment PIN_C3 -to UART_TX
+set_location_assignment PIN_D3 -to UART_RX
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 2
