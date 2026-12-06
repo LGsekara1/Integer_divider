@@ -1,6 +1,16 @@
-module newton_raphson_divider(input logic clk,rst_n,start, input logic signed [63:0] dividend,divisor, output logic signed [63:0] quotient,remainder, output logic busy,done);
-logic [63:0] a,d,dnorm; logic [64:0] x,e,factor; logic [127:0] prod; logic [129:0] wide; logic [63:0] q; logic [6:0] sh; logic [3:0] iter; logic [3:0] state; logic sq,sr;
-function automatic [6:0] lz(input logic [63:0] v); integer i; begin lz=0; for(i=0;i<64;i=i+1) if(v[i]) lz=63-i; end endfunction
+module newton_raphson_divider #(parameter int OPERAND_WIDTH = 64)(input logic clk,rst_n,start, input logic signed [OPERAND_WIDTH-1:0] dividend,divisor, output logic signed [OPERAND_WIDTH-1:0] quotient,remainder, output logic busy,done);
+localparam int SHIFT_WIDTH = $clog2(OPERAND_WIDTH);
+localparam int PRODUCT_WIDTH = 2 * (OPERAND_WIDTH + 1);
+// The table bounds the initial relative error below 1/128 before quantization.
+// Four squarings suffice at 64 bits. Use a fifth for 128-bit operands.
+localparam int REFINEMENTS = OPERAND_WIDTH > 64 ? 5 : 4;
+logic [OPERAND_WIDTH-1:0] a,d,dnorm,q;
+logic [OPERAND_WIDTH:0] x,factor;
+logic [SHIFT_WIDTH-1:0] sh;
+logic [2:0] iter;
+logic [2:0] state;
+logic sq,sr;
+function automatic [SHIFT_WIDTH-1:0] lz(input logic [OPERAND_WIDTH-1:0] v); integer i; begin lz=0; for(i=0;i<OPERAND_WIDTH;i=i+1) if(v[i]) lz=SHIFT_WIDTH'(OPERAND_WIDTH-1-i); end endfunction
 function automatic [64:0] seed(input logic [7:0] idx); begin case(idx)
 8'd128: seed=65'd18303746057634283774;
 8'd129: seed=65'd18162948011037096975;
@@ -131,23 +141,28 @@ function automatic [64:0] seed(input logic [7:0] idx); begin case(idx)
 8'd254: seed=65'd9259542123273814144;
 8'd255: seed=65'd9223372036854775808;
 default: seed=0; endcase end endfunction
-wire [63:0] amag=dividend[63]?-dividend:dividend;
-wire [63:0] dmag=divisor[63]?-divisor:divisor;
-wire [129:0] dx=dnorm*x;
-wire [129:0] ax=a*x;
-wire [129:0] qd=q*d;
-wire [129:0] residual={66'b0,a}-qd;
-wire [129:0] mul=x*factor;
-wire [129:0] esq=e*e;
+
+wire [64:0] seed_q64 = seed(dnorm[OPERAND_WIDTH-1 -: 8]);
+// Keep the same reciprocal seed while moving its binary point.
+localparam int SEED_SHIFT = OPERAND_WIDTH - 64;
+wire [OPERAND_WIDTH:0] scaled_seed = SEED_SHIFT >= 0
+    ? (OPERAND_WIDTH+1)'(seed_q64) << SEED_SHIFT
+    : (OPERAND_WIDTH+1)'(seed_q64 >> -SEED_SHIFT);
+wire [OPERAND_WIDTH-1:0] amag=dividend[OPERAND_WIDTH-1]?-dividend:dividend;
+wire [OPERAND_WIDTH-1:0] dmag=divisor[OPERAND_WIDTH-1]?-divisor:divisor;
+wire [PRODUCT_WIDTH-1:0] dx=dnorm*x;
+wire [PRODUCT_WIDTH-1:0] ax=a*x;
+wire [PRODUCT_WIDTH-1:0] qd=q*d;
+wire [PRODUCT_WIDTH-1:0] residual=PRODUCT_WIDTH'(a)-qd;
+wire [PRODUCT_WIDTH-1:0] mul=x*factor;
 always_ff @(posedge clk or negedge rst_n) begin
- if(!rst_n) begin state<=0;busy<=0;done<=0;quotient<=0;remainder<=0;a<=0;d<=0;dnorm<=0;x<=0;e<=0;factor<=0;q<=0;sh<=0;iter<=0;sq<=0;sr<=0;end
+ if(!rst_n) begin state<=0;busy<=0;done<=0;quotient<=0;remainder<=0;a<=0;d<=0;dnorm<=0;x<=0;factor<=0;q<=0;sh<=0;iter<=0;sq<=0;sr<=0;end
  else begin done<=0; case(state)
- 0: if(start) begin if(divisor==0) begin quotient<=0;remainder<=dividend;done<=1;end else begin a<=amag;d<=dmag;sh<=lz(dmag);dnorm<=dmag<<lz(dmag);sq<=dividend[63]^divisor[63];sr<=dividend[63];busy<=1;state<=1;end end
- 1: begin x<=seed(dnorm[63:56]);iter<=0;state<=2;end
- 2: begin factor<= (66'd1<<65)-(dx>>63); state<=3;end
- 3: begin x<=mul>>64; if(iter==3) state<=5; else begin iter<=iter+1;state<=2;end end
- 4: begin x<=mul>>64;e<=esq>>64;if(iter==3) state<=5;else begin iter<=iter+1;state<=3;end end
- 5: begin q<=ax>>(127-sh);state<=6;end
- 6: begin if(qd>{66'b0,a}) q<=q-1;else if(residual>={66'b0,d}) q<=q+1;else begin quotient<=sq?-q:q;remainder<=sr?-residual[63:0]:residual[63:0];busy<=0;done<=1;state<=0;end end
+ 0: if(start) begin if(divisor==0) begin quotient<=0;remainder<=dividend;done<=1;end else begin a<=amag;d<=dmag;sh<=lz(dmag);dnorm<=dmag<<lz(dmag);sq<=dividend[OPERAND_WIDTH-1]^divisor[OPERAND_WIDTH-1];sr<=dividend[OPERAND_WIDTH-1];busy<=1;state<=1;end end
+ 1: begin x<=scaled_seed;iter<=0;state<=2;end
+ 2: begin factor<= {1'b1, {(OPERAND_WIDTH+1){1'b0}}}-(dx>>(OPERAND_WIDTH-1)); state<=3;end
+ 3: begin x<=mul>>OPERAND_WIDTH; if(iter==3'(REFINEMENTS-1)) state<=5; else begin iter<=iter+1;state<=2;end end
+ 5: begin q<=ax>>(2*OPERAND_WIDTH-1-int'(sh));state<=6;end
+ 6: begin if(qd>PRODUCT_WIDTH'(a)) q<=q-1;else if(residual>=PRODUCT_WIDTH'(d)) q<=q+1;else begin quotient<=sq?-q:q;remainder<=sr?-residual[OPERAND_WIDTH-1:0]:residual[OPERAND_WIDTH-1:0];busy<=0;done<=1;state<=0;end end
  default: state<=0;endcase end end
 endmodule

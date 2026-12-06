@@ -1,6 +1,14 @@
-# 64-bit signed divider benchmark for DE0-Nano
+# Configurable signed integer dividers for DE0-Nano
 
-This repository implements six signed 64-bit integer dividers in SystemVerilog and compares them on the DE0-Nano’s Cyclone IV E FPGA (EP4CE22F17C6). Each Quartus build selects one divider through the `ARCH` parameter and uses the same UART interface, controller, and formatting logic. The benchmark captures the trade-off between cycles per division, achievable clock frequency, and FPGA resource use.
+This repository implements six signed integer dividers with a default operand width of 64 bits in SystemVerilog and compares them on the DE0-Nano’s Cyclone IV E FPGA (EP4CE22F17C6). Each Quartus build selects one divider through the `ARCH` parameter and uses the same UART interface, controller, and formatting logic. The benchmark captures the trade-off between cycles per division, achievable clock frequency, and FPGA resource use.
+
+## Operand width
+
+At either UART prompt, send `W 8`, `W 16`, `W 32`, or `W 64` followed by Enter. The A1, A4, A5, and A6 Quartus projects also accept `W 128`. The divider replies with the selected width, for example `Width: 32`, and prompts for a new dividend. Lowercase `w`, compact commands such as `w32`, and spaces or tabs around the number also work. Send `?` to display the current width and architecture. Invalid width commands return `ERR` and preserve the active width.
+
+`OPERAND_WIDTH` sets the reset width and defaults to **64 bits**. `MAX_OPERAND_WIDTH` sets the physical datapath width and the highest width the UART can select. The A2 and A3 projects use a 64-bit datapath because their 128-bit implementations exceed the DE0-Nano's logic capacity. The selected UART width determines the signed input range and overflow behavior. Cycle counts reflect the synthesized datapath and the selected divider algorithm. Direct users of `divider_select` can still set its datapath width through `OPERAND_WIDTH`.
+
+The updated design needs to be programmed once. After that, UART width changes take effect immediately. To regenerate the Quartus projects with their default capacities, run `quartus_sh -t create_projects.tcl` from the repository root. The script overwrites the projects under `builds/`. To set a common capacity, pass the reset and maximum widths, for example `quartus_sh -t create_projects.tcl 64 64`.
 
 ## UART interface
 
@@ -11,7 +19,7 @@ flowchart LR
     terminal["Serial terminal"] -->|"Signed decimal operands"| rx["UART receiver"]
     rx --> fifo["64-byte RX FIFO"]
     fifo --> ctrl["Divider controller"]
-    ctrl -->|"Input bytes"| parser["ASCII-to-int64 parser"]
+    ctrl -->|"Input bytes"| parser["Signed decimal parser"]
     parser -->|"Parsed operand"| ctrl
     ctrl -->|"Dividend, divisor, start"| core["Selected divider core"]
     core -->|"Quotient, remainder, done"| ctrl
@@ -22,18 +30,18 @@ flowchart LR
     tx -->|"ASCII response"| terminal
 ```
 
-Signed division truncates toward zero, and a nonzero remainder follows the dividend’s sign. Division by zero returns a quotient of zero and the original dividend as the remainder. The signed overflow case `INT64_MIN / -1` returns `INT64_MIN` and a zero remainder.
+Signed division truncates toward zero, and a nonzero remainder follows the dividend’s sign. Division by zero returns a quotient of zero and the original dividend as the remainder. Dividing the most negative operand by -1 returns that same operand and a zero remainder, and the UART reports signed overflow.
 
 ## Divider architectures
 
 | Build | Architecture | How it divides |
 | --- | --- | --- |
-| A1 | Radix-4 restoring | Compares the partial remainder with divisor multiples and generates two quotient bits per iteration. A nonzero divisor takes 32 iterations. |
+| A1 | Radix-4 restoring | Compares the partial remainder with divisor multiples and generates two quotient bits per iteration. The 128-bit datapath adds one cycle to apply the quotient and remainder signs. |
 | A2 | Newton–Raphson | Starts with a table-based reciprocal estimate, performs four Newton–Raphson updates, multiplies by the dividend, and corrects the estimated quotient. |
 | A3 | Reciprocal LUT with geometric refinement | Starts with a table-based reciprocal estimate and refines it by multiplying by successive factors derived from the squared reciprocal error. It then forms and corrects the quotient. |
-| A4 | Radix-2 restoring | Uses a compare and subtract step to generate one quotient bit per iteration over 64 iterations. |
+| A4 | Radix-2 restoring | Uses a compare and subtract step to generate one quotient bit per iteration. |
 | A5 | Radix-2 non-restoring | Chooses addition or subtraction based on the partial remainder sign, generates one quotient bit per iteration, and corrects the final remainder. |
-| A6 | Bit-serial restoring | Reuses a one-bit subtractor across 65 bit steps per trial subtraction and generates one quotient bit per round over 64 rounds. |
+| A6 | Bit-serial restoring | Reuses a one-bit subtractor across one more bit step than the operand width per trial subtraction and generates one quotient bit per round. |
 
 A1, A2, and A3 process more arithmetic per cycle. In A2 and A3, the wide quotient-by-divisor product in the correction stage limits the fitted clock frequency. The number of correction cycles depends on the input operands.
 
@@ -53,7 +61,7 @@ The UART’s latency field converts the controller’s cycle count using the boa
 
 ## Post-fit benchmark
 
-Quartus TimeQuest evaluated each full UART design across three timing corners. At the board’s **20 ns** period, A2 and A3 failed setup timing. A2 had 143 failing endpoints and −58.576 ns of total negative slack. A3 had 192 failing endpoints and −206.501 ns of total negative slack. All six passed the hold and minimum pulse-width checks. [20 ns timing by corner](timing_benchmark/timing_20ns.csv) · [Failing endpoints](timing_benchmark/violating_endpoints_20ns.csv)
+Quartus TimeQuest evaluated each 64-bit UART design across three timing corners. At the board’s **20 ns** period, A2 and A3 failed setup timing. A2 had 143 failing endpoints and −58.576 ns of total negative slack. A3 had 192 failing endpoints and −206.501 ns of total negative slack. All six passed the hold and minimum pulse-width checks. [20 ns timing by corner](timing_benchmark/timing_20ns.csv) · [Failing endpoints](timing_benchmark/violating_endpoints_20ns.csv)
 
 | Build | 20 ns fit setup slack (ns) | 21.675 ns fit worst Fmax (MHz) | 21.675 ns fit setup slack (ns) | 30 ns fit setup slack (ns) |
 | --- | ---: | ---: | ---: | ---: |
@@ -89,6 +97,6 @@ A4 uses the fewest logic elements. A3 uses all available multiplier elements. A6
 | --- | --- |
 | [`rtl/`](rtl/) | Divider cores, architecture selector, UART transceiver, FIFO, controller, parser, and formatter |
 | [`tb/`](tb/) | Core tests that compare quotient and remainder against SystemVerilog arithmetic, and UART tests that check prompts, range handling, and signed results |
-| [`run_modelsim.do`](run_modelsim.do) | ModelSim test sequence covering the core and UART interfaces for all six architectures |
+| [`run_modelsim.do`](run_modelsim.do) | ModelSim regression covering all core widths and UART width changes for all six architectures |
 | [`create_projects.tcl`](create_projects.tcl) and [`clock.sdc`](clock.sdc) | Quartus project generation and the baseline 50 MHz timing constraints |
 | [`timing_benchmark/`](timing_benchmark/) | Post-fit timing reports, resource summaries, sweep data, and the timing plot |

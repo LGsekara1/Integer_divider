@@ -1,10 +1,18 @@
-module message_rom(input logic [4:0] msg,input logic [6:0] idx,output logic [7:0] ch,output logic last);
+module message_rom(input logic [4:0] msg,input logic [6:0] idx,input logic [7:0] active_width,
+                   output logic [7:0] ch,output logic last);
+localparam logic [55:0] WIDTH_LABEL = "Width: ";
+wire [23:0] width_text = active_width==128 ? "128" : active_width==64 ? "64 " :
+                         active_width==32 ? "32 " : active_width==16 ? "16 " : "8  ";
+wire [6:0] width_digits = active_width==128 ? 7'd3 : active_width==8 ? 7'd1 : 7'd2;
+wire [6:0] banner_idx = idx + 7'd2 - width_digits;
+wire [6:0] width_end = 7'd9 + width_digits;
 always_comb begin ch=0;last=1;case(msg)
-5'd0: begin last=(idx==7'd47); case(idx)
-7'd0: ch=8'h0d;
-7'd1: ch=8'h0a;
-7'd2: ch=8'h36;
-7'd3: ch=8'h34;
+5'd0: begin
+last=(idx==7'd45+width_digits);
+if (idx==0) ch=8'h0d;
+else if (idx==1) ch=8'h0a;
+else if (idx<7'd2+width_digits) ch=width_text[23-8*(idx-2) -: 8];
+else case(banner_idx)
 7'd4: ch=8'h2d;
 7'd5: ch=8'h42;
 7'd6: ch=8'h49;
@@ -450,6 +458,21 @@ default: ch=0; endcase end
 7'd0: ch=8'h08;
 7'd1: ch=8'h20;
 7'd2: ch=8'h08;
+default: ch=0; endcase end
+5'd21: begin
+last=(idx==width_end+1'b1);
+if (idx==0) ch=8'h0d;
+else if (idx==1) ch=8'h0a;
+else if (idx<9) ch=WIDTH_LABEL[55-8*(idx-2) -: 8];
+else if (idx<width_end) ch=width_text[23-8*(idx-9) -: 8];
+else if (idx==width_end) ch=8'h0d;
+else ch=8'h0a;
+end
+5'd22: begin last=(idx==7'd6); case(idx)
+7'd0,7'd5: ch=8'h0d;
+7'd1,7'd6: ch=8'h0a;
+7'd2: ch="E";
+7'd3,7'd4: ch="R";
 default: ch=0; endcase end
 default: begin ch=0;last=1;end endcase end
 endmodule

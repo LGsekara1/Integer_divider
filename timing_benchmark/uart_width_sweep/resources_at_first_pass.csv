@@ -1,0 +1,7 @@
+architecture,max_operand_width_bits,period_ns,logic_elements,combinational_functions,dedicated_logic_registers,total_registers,memory_bits,embedded_9bit_multiplier_elements,pins,virtual_pins,plls,logic_elements_percent
+A1,128,22.500,11473,8693,6829,6829,512,0,4,0,0,51.4
+A2,64,22.500,8223,7352,2449,2449,512,128,4,0,0,36.8
+A3,64,22.500,11623,10682,2515,2515,512,132,4,0,0,52.1
+A4,128,22.500,10559,7861,6700,6700,512,0,4,0,0,47.3
+A5,128,22.500,10623,7968,6701,6701,512,0,4,0,0,47.6
+A6,128,22.500,10815,8021,7096,7096,512,0,4,0,0,48.5
